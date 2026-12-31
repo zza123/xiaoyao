@@ -9,7 +9,13 @@ function Get-VerifiedDependency([string]$RelativePath, [string]$Uri, [string]$Di
     }
     New-Item -ItemType Directory -Path (Split-Path $target) -Force | Out-Null
     $temp = "$target.download"
-    Invoke-WebRequest -Uri $Uri -OutFile $temp
+    $curl = Get-Command curl -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($curl) {
+        & $curl.Source --fail --location --silent --show-error --connect-timeout 15 --max-time 120 --retry 2 --output $temp $Uri
+        if ($LASTEXITCODE) { throw "Could not download $RelativePath" }
+    } else {
+        Invoke-WebRequest -Uri $Uri -OutFile $temp -TimeoutSec 120 -MaximumRetryCount 2
+    }
     if ((Get-FileHash -LiteralPath $temp).Hash -ne $Digest) { throw "Unexpected SHA-256 for $RelativePath" }
     Move-Item -LiteralPath $temp -Destination $target -Force
     Write-Host "Installed $RelativePath"
