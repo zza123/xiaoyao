@@ -1,0 +1,55 @@
+body{--brand:#08796b;--surface:#fff;--muted:#59716f;--soft:#e2f4ef;--ink:#182f2e;background:radial-gradient(ellipse at top,#cdebe3,#e9efee 60%);color:var(--ink);min-height:100vh}
+body.b{--brand:#182b32;--soft:#eef2f4;background:#edf0f3}
+body.c{--brand:#103e38;--soft:#e1efe3;background:linear-gradient(140deg,#bad3c8,#e3eae6)}
+.frame{max-width:438px;margin:auto;padding:16px 0}
+.screen{overflow:visible;display:flex;flex-direction:column;min-height:calc(100dvh - 32px);background-color:#f7faf9}
+.inner{flex:1;padding:18px 19px 0;overflow-wrap:anywhere}
+nav{position:sticky;bottom:0;border-radius:0 0 32px 32px;padding:9px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -5px 24px #182b3208;background:var(--surface);z-index:2}
+button{background:var(--surface);color:inherit;max-width:100%;min-height:44px;padding:10px 12px;font-size:14px}
+button:active{transform:scale(.97)}button:disabled{opacity:.55;cursor:default}
+nav button{padding:3px 6px;flex:1;font-size:12px;background:transparent;color:var(--muted)}
+nav .active{color:var(--brand)}nav strong{display:block;margin:auto;background:var(--brand);color:white}
+.primary,.week .today{background:var(--brand);color:white}
+.secondary,.icon{background:var(--soft);color:var(--brand)}
+p,small{color:var(--muted)}h3{font-size:17px;margin:20px 0 10px}
+.top{margin:0 0 16px;font-size:12px;color:var(--muted)}
+.top b{color:var(--brand);font-size:15px}
+.week{margin:13px 0 18px}
+.hero{padding:19px;background:var(--surface)}
+.card{padding:14px 16px;border-radius:20px;margin:10px 0;background:var(--surface);box-shadow:0 3px 12px #0f302908}
+.b .card{border:1px solid #81969935}
+.card .line:last-child{border:none}
+.flat{padding:0 12px;background:transparent;color:var(--brand)}
+.wide{width:100%;margin-top:8px}
+.notice{text-align:left;width:100%;margin:14px 0 0;font-weight:500}
+.line{gap:8px;flex-wrap:wrap}
+.grow{flex:1;min-width:70px;overflow-wrap:anywhere}
+.card b,.drug b{overflow-wrap:anywhere}
+.drug{margin:14px 0}.icon{flex-shrink:0}
+.stack{display:grid;gap:10px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.grid .card{margin:0}.grid .row{flex-wrap:wrap}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0}
+input,select{color:inherit;background:var(--surface);border:1px solid #899f995e;font:inherit;padding:11px;border-radius:13px;width:100%;min-width:0;margin-top:5px}
+dialog{color:var(--ink);background:var(--surface);width:min(394px,96vw);border:none;border-radius:26px;padding:20px;max-height:90dvh;overflow:auto;overflow-wrap:anywhere}
+dialog::backdrop{background:#12282766;backdrop-filter:blur(4px)}
+dialog h2{font-size:20px}
+#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);padding:12px 18px;background:#193532;color:white;border-radius:20px;z-index:4;width:max-content;max-width:90vw;pointer-events:none}
+.senior .inner,.senior button,.senior input,.senior b,.senior label{font-size:19px}.senior p,.senior small,.senior .line{font-size:16px}.senior button{min-height:56px}.senior nav button{font-size:15px;padding:0}
+body.dark{color-scheme:dark;--surface:#213536;--muted:#b2ccca;--soft:#304b49;--brand:#86decb;--ink:#ecf9f7;background:#101c1d}
+.dark.b{--surface:#292e36;--soft:#363e4b;--brand:#e4ecfb}
+.dark.c{--surface:#1b342d;--brand:#c4f3da}
+.dark .screen{background:#132324;border-color:var(--surface)}.dark .primary,.dark .week .today,.dark nav strong{color:#122c29;background:var(--brand)}
+.dark .tag,.dark .week span:not(.today){color:var(--muted)}
+.dark .ring{color:#163832}.dark.c .ring{color:white}
+@media(max-width:470px){.frame{padding:0;max-width:none}.screen{border:none;border-radius:0;min-height:100dvh}nav{border-radius:0}.inner{padding:14px 14px 0}}
+@media(max-width:350px){.hero{padding:14px}.actions{flex-wrap:wrap}.actions button{flex:auto;padding:10px}.week{gap:0}.card{padding:12px}}
+nav{gap:2px;padding-inline:8px}
+nav button{min-width:0;padding:1px 0;font-size:13px;font-weight:500;line-height:1.4}
+nav .navSymbol{display:grid;place-items:center;width:min(58px,100%);height:32px;border-radius:20px;margin:0 auto 3px}
+nav .navSymbol svg{margin:0;width:23px;height:23px}
+nav .active{font-weight:800}
+nav .active .navSymbol{background:var(--soft);background:color-mix(in srgb,var(--brand) 15%,var(--surface))}
+nav .active .navSymbol svg{width:25px;height:25px}
+nav button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+@media(forced-colors:active){nav .active .navSymbol{outline:2px solid Highlight}}
